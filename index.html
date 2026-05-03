@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedKeep | Segurança de Dados de Elite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --dark-red: #8b0000;
+            --black: #0a0a0a;
+            --white: #f5f5f5;
+            --gray: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(10, 10, 10, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-red);
+            transition: 0.4s;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 45px;
+            /* Se o arquivo lgredkeep.pnj não existir, ele mostrará o texto abaixo */
+        }
+
+        .logo span {
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .logo span b {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .btn-contato {
+            background: var(--primary-red);
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold !important;
+            transition: 0.3s ease;
+        }
+
+        .btn-contato:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 25px;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .text-red {
+            color: var(--primary-red);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #bbb;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* Section Geral */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--gray);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Features/Services */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #111;
+            padding: 40px;
+            border-radius: 12px;
+            border-bottom: 5px solid transparent;
+            transition: 0.4s;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--primary-red);
+            background: #181818;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            color: var(--primary-red);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 10%;
+            background: #050505;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Animações */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <img src="lgredkeep.pnj" alt="Logo" onerror="this.style.display='none'">
+            <span>RED<b>KEEP</b></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Segurança</a></li>
+            <li><a href="#contato" class="btn-contato">Proteger Agora</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-up active">Segurança de Dados <br><span class="text-red">Nível Fortress.</span></h1>
+            <p class="fade-up active">Na RedKeep, blindamos sua infraestrutura digital contra ameaças invisíveis. Sua paz de espírito é o nosso protocolo principal.</p>
+            <div class="hero-btns fade-up active">
+                <a href="#servicos" class="btn-primary">Nossas Soluções</a>
+                <a href="#sobre" class="btn-secondary">A RedKeep</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="sobre" class="about-section">
+        <div class="about-content fade-up">
+            <h2 class="section-title">A <span class="text-red">Muralha</span> entre você e o risco</h2>
+            <p>A <strong>RedKeep</strong> nasceu da necessidade de transformar a segurança cibernética em algo impenetrável. Em um cenário onde dados são o novo petróleo, nós somos a sua refinaria blindada.</p>
+            <p>Nossa equipe é composta por especialistas em defesa ativa, focados em mitigar ataques antes mesmo que eles cheguem ao seu servidor. Não vendemos apenas software; entregamos vigilância constante e inteligência contra riscos cibernéticos.</p>
+            <p>Seja através de criptografia de ponta ou auditorias rigorosas, garantimos que a integridade da sua empresa permaneça intacta. O nome <strong>RedKeep</strong> simboliza nossa promessa: um castelo vermelho, forte, resiliente e alerta.</p>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2 class="section-title">Nossos <span class="text-red">Escudos</span></h2>
+        <div class="features-grid">
+            <div class="feature-card fade-up">
+                <span class="icon">🛡️</span>
+                <h3>Pentest Avançado</h3>
+                <p>Testamos suas defesas como se fôssemos invasores, encontrando brechas e corrigindo-as antes que o pior aconteça.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <span class="icon">💻</span>
+                <h3>Monitoramento SOC</h3>
+                <p>Nossa central de operações monitora seus sistemas 24 horas por dia, 7 dias por semana, reagindo a qualquer anomalia.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <span class="icon">🔐</span>
+                <h3>Proteção de Nuvem</h3>
+                <p>Seus arquivos em cloud protegidos com os protocolos de criptografia mais modernos do mercado atual.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <h2 style="margin-bottom: 20px;">REDKEEP</h2>
+        <p>A tecnologia avança. Nós avançamos mais rápido.</p>
+        <br>
+        <p>&copy; 2026 RedKeep Security. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Mudar Navbar ao rolar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.style.padding = '12px 10%';
+                nav.style.background = '#000';
+            } else {
+                nav.style.padding = '20px 10%';
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+
+        // Efeito de aparecer ao rolar (Scroll Reveal)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll Suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
